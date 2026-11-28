@@ -20,7 +20,7 @@ const STORAGE_KEYS = {
   BUDGETS: 'month_end_budgets_v1'
 };
 
-// Supabase client (created in supabase-config.js)
+// Supabase client (created in import "./supabase.js";)
 const db = window.supabaseClient;
 
 // Application State
@@ -915,7 +915,7 @@ function updateUI() {
 
 async function initApp() {
   if (!db || !window.supabaseConfigured) {
-    showToast('Supabase is not configured – edit supabase-config.js');
+    showToast('Supabase is not configured – edit import "./supabase.js";');
     return;
   }
 
