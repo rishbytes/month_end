@@ -1,16 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Month End – Monthly Expense Tracker</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 26L14 6L18 14L13 26H7Z' fill='%230f172a'/%3E%3Cpath d='M19 16L24 6L28 26H22L19 16Z' fill='%230f172a'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 26L14 6L18 14L13 26H7Z' fill='%23263A5B'/%3E%3Cpath d='M19 16L24 6L28 26H22L19 16Z' fill='%23263A5B'/%3E%3C/svg%3E">
   <!-- Google Fonts for clean modern typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="app-container">
@@ -18,8 +25,8 @@
     <header class="mobile-header">
       <div class="brand">
         <svg class="brand-logo" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M7 26L14 6L18 14L13 26H7Z" fill="#0f172a" />
-          <path d="M19 16L24 6L28 26H22L19 16Z" fill="#0f172a" />
+          <path d="M7 26L14 6L18 14L13 26H7Z" fill="#263A5B" />
+          <path d="M19 16L24 6L28 26H22L19 16Z" fill="#263A5B" />
         </svg>
         <span class="brand-name">Month End</span>
       </div>
@@ -37,8 +44,8 @@
       <div class="sidebar-top">
         <div class="brand">
           <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M7 26L14 6L18 14L13 26H7Z" fill="#0f172a" />
-            <path d="M19 16L24 6L28 26H22L19 16Z" fill="#0f172a" />
+            <path d="M7 26L14 6L18 14L13 26H7Z" fill="#263A5B" />
+            <path d="M19 16L24 6L28 26H22L19 16Z" fill="#263A5B" />
           </svg>
           <span class="brand-name">Month End</span>
         </div>
@@ -97,7 +104,7 @@
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
             <select id="monthSelect" class="month-select-input">
-              <!-- Dynamically populated or switchable -->
+              <!-- Dynamically populated -->
             </select>
             <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -156,25 +163,38 @@
 
           <div class="card summary-card">
             <div class="card-icon-wrapper wallet-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
             </div>
             <div class="card-info">
               <span class="card-label">Spent Today</span>
               <span class="card-value" id="todaySpentDisplay">₹0</span>
             </div>
           </div>
+
           <div class="card summary-card">
             <div class="card-icon-wrapper budget-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+              </svg>
             </div>
             <div class="card-info">
               <span class="card-label">Spent This Week</span>
               <span class="card-value" id="weekSpentDisplay">₹0</span>
             </div>
           </div>
+
           <div class="card summary-card">
             <div class="card-icon-wrapper average-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                <polyline points="15 7 21 7 21 13"></polyline>
+              </svg>
             </div>
             <div class="card-info">
               <span class="card-label">Top Category</span>
@@ -401,7 +421,17 @@
             <h3 class="settings-group-title">Budgets</h3>
             <p class="settings-description">Set an overall monthly limit or a limit per category for the month selected at the top. Leave the amount empty and save to remove a budget.</p>
             <form id="budgetForm" class="budget-setting-form">
-              <div class="filter-box"><label for="budgetCategory" class="sr-only">Budget category</label><select id="budgetCategory"><option value="Overall">Overall</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Others">Others</option></select></div>
+              <div class="filter-box">
+                <label for="budgetCategory" class="sr-only">Budget category</label>
+                <select id="budgetCategory">
+                  <option value="Overall">Overall</option>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
               <div class="input-container with-prefix budget-input-wrap">
                 <span class="input-prefix" aria-hidden="true">₹</span>
                 <input type="number" id="monthlyBudgetInput" placeholder="Enter monthly budget (e.g. 25000)" min="0" step="any">

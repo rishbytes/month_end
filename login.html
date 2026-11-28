@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Month End</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 26L14 6L18 14L13 26H7Z' fill='%23263A5B'/%3E%3Cpath d='M19 16L24 6L28 26H22L19 16Z' fill='%23263A5B'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    }
+  }
+  </script>
+</head>
+<body class="auth-page">
+  <div class="auth-card card">
+    <div class="brand auth-brand">
+      <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M7 26L14 6L18 14L13 26H7Z" fill="#263A5B" />
+        <path d="M19 16L24 6L28 26H22L19 16Z" fill="#263A5B" />
+      </svg>
+      <span class="brand-name">Month End</span>
+    </div>
+
+    <h1 id="authTitle" class="card-title" style="margin-bottom: 6px;">Sign in to your account</h1>
+    <p id="authSubtitle" class="card-subtitle" style="margin-bottom: 20px;">Track and manage your monthly expenditures.</p>
+
+    <div id="authErrorMessage" class="form-error-message" role="alert" style="margin-bottom: 12px; display: none;"></div>
+
+    <form id="authForm" class="expense-form" novalidate>
+      <div class="form-group">
+        <label for="authEmail" class="sr-only">Email address</label>
+        <div class="input-container with-prefix">
+          <svg class="input-prefix-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <input type="email" id="authEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="authPassword" class="sr-only">Password</label>
+        <div class="input-container with-prefix">
+          <svg class="input-prefix-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <input type="password" id="authPassword" name="password" placeholder="Password (min. 6 characters)" autocomplete="current-password" required minlength="6">
+        </div>
+      </div>
+
+      <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <div style="margin-top: 16px; text-align: center;">
+      <button type="button" id="authToggleBtn" class="link-btn" style="font-size: 13px;">
+        Don't have an account? Sign up
+      </button>
+    </div>
+
+    <div class="settings-divider" style="margin: 20px 0;"></div>
+
+    <div style="text-align: center;">
+      <p style="font-size: 12px; color: var(--color-text-muted); margin-bottom: 10px;">Want to test without signing in?</p>
+      <button type="button" id="guestBtn" class="btn btn-secondary btn-block">
+        Continue as Guest (Local Mode)
+      </button>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>
